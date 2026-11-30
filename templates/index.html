@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f6">
+  <meta name="description" content="A little surprise made just for Susie.">
+  <title>A Little Something for {{ her_name }} 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="sparkle-field" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="A little something"><span class="brand-heart">♥</span> a little something</a>
+    <span class="top-note">made with a smile <span>✦</span></span>
+  </header>
+
+  <main>
+    <section class="screen hero active" id="welcome">
+      <div class="hero-sticker" aria-hidden="true">💌</div>
+      <p class="eyebrow">A SMALL SURPRISE FOR</p>
+      <h1>Hey, <em>{{ her_name }}</em>!<br>You're kind of <span class="underline-word">wonderful.</span></h1>
+      <p class="lead">{{ welcome_line }}</p>
+      <p class="tiny-note">No homework. No awkward speeches. Just a few smiles. ☺</p>
+      <button class="button button-primary" id="beginBtn">Open your little surprise <span>→</span></button>
+      <div class="scroll-hint">A little adventure awaits <span>↓</span></div>
+    </section>
+
+    <section class="screen content-screen" id="compliments">
+      <div class="section-number">01 <span>· A few nice things</span></div>
+      <div class="section-card">
+        <div class="mini-icon">🌷</div>
+        <p class="eyebrow">A VERY IMPORTANT ANNOUNCEMENT</p>
+        <h2>In case nobody's told you lately…</h2>
+        <p class="section-copy">There are a few things worth appreciating about you. This is an entirely unofficial, extremely scientific compliment dispenser.</p>
+        <div class="compliment-box" aria-live="polite">
+          <span class="quote-mark">“</span>
+          <p id="complimentText">Your smile probably has its own fan club. I'm just saying.</p>
+          <span class="quote-mark quote-end">”</span>
+        </div>
+        <button class="button button-primary" id="complimentBtn">I could use another one <span>♡</span></button>
+        <p class="micro-copy">The science department has confirmed: you deserve nice things.</p>
+      </div>
+      <button class="text-button next-btn" data-next="quiz">Okay, what's next? <span>→</span></button>
+    </section>
+
+    <section class="screen content-screen" id="quiz">
+      <div class="section-number">02 <span>· A tiny personality check</span></div>
+      <div class="section-card">
+        <div class="mini-icon">✨</div>
+        <p class="eyebrow">IMPORTANT RESEARCH</p>
+        <h2>One very serious question.</h2>
+        <p class="section-copy" id="questionText">If your day had a soundtrack, what would it be?</p>
+        <div class="answer-list" id="answerList">
+          <button class="answer" data-answer="A happy little melody">A happy little melody <span>🎶</span></button>
+          <button class="answer" data-answer="A dramatic movie theme">A dramatic movie theme <span>🎬</span></button>
+          <button class="answer" data-answer="A song on repeat">One song on repeat <span>🎧</span></button>
+        </div>
+        <div class="quiz-result hidden" id="quizResult" aria-live="polite"></div>
+      </div>
+      <button class="text-button next-btn" data-next="note">I have another question… <span>→</span></button>
+    </section>
+
+    <section class="screen content-screen" id="note">
+      <div class="section-number">03 <span>· A little note</span></div>
+      <div class="section-card note-card">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+          <div class="envelope-back"></div><div class="letter"><span>For Susie</span><small>with a little warmth</small></div>
+          <div class="envelope-front"></div><div class="envelope-flap"></div>
+          <div class="seal">♥</div>
+        </div>
+        <p class="eyebrow">P.S. THIS PART IS FOR YOU</p>
+        <h2>There's a note with your name on it.</h2>
+        <p class="section-copy">Tap the envelope. Go on, it won't bite. (It's paper. Probably.)</p>
+        <div class="letter-message hidden" id="letterMessage" aria-live="polite">
+          <p>{{ final_message }}</p>
+          <span>— {{ your_name }}</span>
+        </div>
+        <button class="button button-primary" id="openLetterBtn">Open my note <span>💌</span></button>
+      </div>
+      <button class="text-button next-btn" data-next="final">One last thing… <span>→</span></button>
+    </section>
+
+    <section class="screen final-screen" id="final">
+      <div class="final-confetti" aria-hidden="true">✦　♡　✧　♡　✦</div>
+      <div class="final-heart">💗</div>
+      <p class="eyebrow">THE OFFICIAL CONCLUSION</p>
+      <h2>That's all, <em>{{ her_name }}</em>.</h2>
+      <p class="final-copy">Just a little reminder that the world is nicer with people like you in it. I hope the rest of your day is as lovely as you are.</p>
+      <div class="signature">Stay lovely <span>♡</span></div>
+      <button class="button button-soft" id="replayBtn">Experience the little surprise again ↻</button>
+      <p class="footer-note">A small webpage. A genuine smile. That's the whole plan.</p>
+    </section>
+  </main>
+
+  <footer class="footer"><span>crafted with a little extra care</span><span>♥</span></footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -4,11 +4,7 @@ app = Flask(__name__)
 
 # Personalise these details in one place.
 HER_NAME = "Susie"
-YOUR_NAME = "Hey Susie! 😊
-
-I made a tiny something for you. It's nothing too serious, just a little surprise.
-
-Open it when you get some free time. Hope it makes you smile! 💗"
+YOUR_NAME = "Bishal"
 
 WELCOME_LINE = "A tiny little corner of the internet, made just for you."
 FINAL_MESSAGE = (

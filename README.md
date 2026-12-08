@@ -1,63 +1,72 @@
-# A Little Something for Susie 💗
+# Susie's Cinematic Little Story 💗
 
-A responsive, playful and romantic Flask website with a compliment generator, mini quiz, animated envelope and personalised note.
+A responsive Flask website with an animated day/night garden, a custom SVG cartoon character, a flower-presentation scene, and two distinct endings.
 
-## Run locally
+## Project structure
 
-1. Install Python 3.10 or newer.
-2. Open a terminal in this project folder.
-3. Create and activate a virtual environment (optional but recommended):
-
-   ```bash
-   python -m venv .venv
-   # Windows:
-   .venv\Scripts\activate
-   # macOS/Linux:
-   source .venv/bin/activate
-   ```
-
-4. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-5. Start the website:
-
-   ```bash
-   python app.py
-   ```
-
-6. Open http://127.0.0.1:5000
+```text
+susie_cinematic_flask/
+├── app.py
+├── requirements.txt
+├── Procfile
+├── render.yaml
+├── README.md
+├── templates/
+│   └── index.html
+└── static/
+    ├── css/
+    │   └── style.css
+    └── js/
+        └── main.js
+```
 
 ## Personalise it
 
-Edit the settings near the top of `app.py`:
+Edit the values near the top of `app.py`:
 
 - `HER_NAME`
 - `YOUR_NAME`
-- `WELCOME_LINE`
-- `FINAL_MESSAGE`
 
-The compliment list and quiz responses are in `static/js/main.js`.
+The story copy and animation sequencing are in `templates/index.html` and `static/js/main.js`.
 
-## Deploy publicly with Render
+## Run locally
 
-1. Create a GitHub account if you don't already have one.
-2. Create a new GitHub repository and upload the contents of this project folder.
-3. Sign in to https://render.com and choose **New + → Web Service**.
-4. Connect your GitHub repository.
-5. Render should detect `render.yaml`. If it asks for settings, use:
-   - Runtime: Python
-   - Build command: `pip install -r requirements.txt`
-   - Start command: `gunicorn app:app`
-6. Click **Deploy**.
-7. When deployment finishes, Render gives you a public HTTPS URL. Send that URL to Susie.
+Python 3.10+ recommended.
 
-Free hosting availability and sleep limits can change. If the service sleeps, the first visit may take a little longer to load.
+```bash
+python -m venv .venv
+```
+
+Windows:
+```powershell
+.venv\Scripts\activate
+```
+
+macOS/Linux:
+```bash
+source .venv/bin/activate
+```
+
+Install and run:
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Open http://127.0.0.1:5000
+
+## Deploy the update to your existing Render service
+
+1. Back up your existing GitHub repository or download its ZIP.
+2. Replace the existing `app.py`, `requirements.txt`, `Procfile`, and `render.yaml` with the versions in this project.
+3. Replace `templates/index.html`, `static/css/style.css`, and `static/js/main.js` with the corresponding files here. Keep the folder paths exactly the same.
+4. Commit the changes to the same GitHub repository connected to your existing Render service.
+5. Render should automatically start a new deployment. If not, open the service in Render and choose Manual Deploy → Deploy latest commit.
+6. Once the deployment status is Live, open your existing URL and refresh. The URL does not need to change.
 
 ## Notes
 
-- No database, login, tracking, or form submission is used.
-- The page is designed for mobile and desktop.
-- Google Fonts are loaded from Google Fonts; if unavailable, fallback fonts are used.
+- GSAP is loaded from a CDN for scene-level animation. If it is unavailable, the website has CSS/JavaScript fallbacks for the core experience.
+- Google Fonts are loaded from Google Fonts; system fallbacks are provided.
+- The site does not collect answers or personal information.
+- Free hosting may sleep after inactivity; first load after idle time may take longer.
